@@ -1,0 +1,22 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "69995bbf0ab3a50ca248539b",
+  "description": "Sends the generated PDF news digest as an attachment to the user's personal Gmail address every morning using Gmail integration.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "message": "string",
+    "recipient_email": "string",
+    "email_subject": "string",
+    "sent_at": "string"
+  },
+  "example_response": {
+    "status": "success",
+    "message": "Email sent successfully with daily news digest PDF attached",
+    "recipient_email": "user@gmail.com",
+    "email_subject": "Your Daily News Digest - February 21, 2026",
+    "sent_at": "2026-02-21T07:00:00-05:00"
+  }
+}

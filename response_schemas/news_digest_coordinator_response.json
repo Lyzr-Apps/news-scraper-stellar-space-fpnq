@@ -1,0 +1,48 @@
+{
+  "agent_name": "News Digest Coordinator",
+  "agent_id": "69995b9bbdf6b4ca4c1bed54",
+  "description": "Orchestrates the news gathering and compilation workflow - routes research tasks to sub-agents and aggregates the final structured digest for PDF generation.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "digest_title": "string",
+    "generated_date": "string",
+    "categories": [
+      {
+        "category_name": "string",
+        "articles": [
+          {
+            "headline": "string",
+            "summary": "string",
+            "source": "string",
+            "url": "string",
+            "relevance_score": "number"
+          }
+        ]
+      }
+    ],
+    "total_articles": "number"
+  },
+  "example_response": {
+    "status": "success",
+    "digest_title": "Daily News Digest - February 21, 2026",
+    "generated_date": "2026-02-21",
+    "categories": [
+      {
+        "category_name": "Technology",
+        "articles": [
+          {
+            "headline": "AI Breakthrough in Climate Modeling",
+            "summary": "Researchers at MIT have developed a new AI model that can predict climate patterns with 95% accuracy.",
+            "source": "TechCrunch",
+            "url": "https://techcrunch.com/2026/02/21/ai-climate-modeling",
+            "relevance_score": 9.5
+          }
+        ]
+      }
+    ],
+    "total_articles": 15
+  }
+}

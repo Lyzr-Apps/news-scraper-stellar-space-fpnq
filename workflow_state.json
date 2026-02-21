@@ -1,0 +1,80 @@
+{
+  "workflow": "Daily News Digest AI",
+  "pattern": "manager-subagent-hybrid",
+  "agents": {
+    "news_research_agent": {
+      "agent_id": "69995b8bbbc45d3372ca0aa4",
+      "name": "News Research Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "parent_manager": "69995b9bbdf6b4ca4c1bed54"
+    },
+    "personalization_compilation_agent": {
+      "agent_id": "69995b8bbdf6b4ca4c1bed4a",
+      "name": "Personalization & Compilation Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "parent_manager": "69995b9bbdf6b4ca4c1bed54"
+    },
+    "news_digest_coordinator": {
+      "agent_id": "69995b9bbdf6b4ca4c1bed54",
+      "name": "News Digest Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69995b8bbbc45d3372ca0aa4",
+        "69995b8bbdf6b4ca4c1bed4a"
+      ]
+    },
+    "pdf_generator_agent": {
+      "agent_id": "69995bb07929f75fa2684f6f",
+      "name": "PDF Generator Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": true
+    },
+    "email_delivery_agent": {
+      "agent_id": "69995bbf0ab3a50ca248539b",
+      "name": "Email Delivery Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  },
+  "schedules": {
+    "daily_digest_schedule": {
+      "schedule_id": "69995bc6399dfadeac37e213",
+      "agent_id": "69995b9bbdf6b4ca4c1bed54",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "description": "Daily at 7:00 AM Eastern Time",
+      "is_active": true,
+      "message": "Generate today's daily news digest based on user preferences. Browse trending headlines from international, tech, and financial news sources. Compile, personalize, generate PDF, and email to the user."
+    }
+  },
+  "agent_ids": [
+    "69995b8bbbc45d3372ca0aa4",
+    "69995b8bbdf6b4ca4c1bed4a",
+    "69995b9bbdf6b4ca4c1bed54",
+    "69995bb07929f75fa2684f6f",
+    "69995bbf0ab3a50ca248539b"
+  ],
+  "schedule_ids": [
+    "69995bc6399dfadeac37e213"
+  ]
+}

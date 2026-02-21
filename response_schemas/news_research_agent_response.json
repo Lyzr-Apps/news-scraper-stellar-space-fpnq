@@ -1,0 +1,36 @@
+{
+  "agent_name": "News Research Agent",
+  "agent_id": "69995b8bbbc45d3372ca0aa4",
+  "description": "Browses major international, tech, and financial news websites to gather the most viewed headlines, trending stories, and positive current affairs with source URLs using Perplexity built-in web search.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "articles": [
+      {
+        "headline": "string",
+        "summary": "string",
+        "source": "string",
+        "url": "string",
+        "category": "string",
+        "trending_score": "number"
+      }
+    ],
+    "total_articles": "number"
+  },
+  "example_response": {
+    "status": "success",
+    "articles": [
+      {
+        "headline": "AI Breakthrough in Climate Modeling",
+        "summary": "Researchers at MIT have developed a new AI model that can predict climate patterns with 95% accuracy. The model uses novel transformer architecture trained on decades of satellite data.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/02/21/ai-climate-modeling",
+        "category": "Technology",
+        "trending_score": 9.2
+      }
+    ],
+    "total_articles": 20
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "agent_name": "PDF Generator Agent",
+  "agent_id": "69995bb07929f75fa2684f6f",
+  "description": "Takes the compiled and personalized news digest and generates a clean, readable PDF document with categorized sections, concise summaries, and clickable redirect links to original articles.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_module_outputs": true,
+  "file_output": true,
+  "response_schema": {
+    "status": "string",
+    "message": "string",
+    "pdf_title": "string",
+    "total_pages": "number",
+    "sections_included": ["string"]
+  },
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/daily-news-digest.pdf"
+      }
+    ]
+  },
+  "example_response": {
+    "status": "success",
+    "message": "PDF generated successfully with 4 categorized sections",
+    "pdf_title": "Daily News Digest - February 21, 2026",
+    "total_pages": 5,
+    "sections_included": ["International", "Technology", "Finance", "Positive News"]
+  }
+}
